@@ -81,5 +81,15 @@ The oscilloscope is the main visualisation tool of EMPV.
 
 <img width="1628" alt="image" src="https://github.com/user-attachments/assets/b238bd5d-b646-457e-b4f6-cab10a076e4a" />
 
-The EMPV oscilloscope contains four channels
+The EMPV oscilloscope contains four channels, each of which can be bound to a data source. A dropdown of all logged variables is included for each channel:
 
+<img width="232" alt="image" src="https://github.com/user-attachments/assets/3a745a51-55f5-4411-8a80-7ee2bb317281" />
+
+A channel can be "Selected" by clicking on it. You can tell which source is selected by the highlighted box around the dropdown.
+
+<img width="234" alt="image" src="https://github.com/user-attachments/assets/39b15869-e478-4383-957a-ba90f5d6711c" />
+
+When a channel is selected, the channel specific parameters can be adjusted. These include `Scale` and `Offset`.
+
+## Scale
+The `Scale` parameter controls the Y scale of the oscilloscope for a specific channel. The range of the Y axis will span from `-Scale` to `+Scale`
