@@ -79,3 +79,7 @@ Future improvements to EMPV could allow it to read the mapfile and register vari
 
 The oscilloscope is the main visualisation tool of EMPV.
 
+<img width="1628" alt="image" src="https://github.com/user-attachments/assets/b238bd5d-b646-457e-b4f6-cab10a076e4a" />
+
+The EMPV oscilloscope contains four channels
+
