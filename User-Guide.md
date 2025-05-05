@@ -73,7 +73,7 @@ You'll need to replace `repo_dir` with the directory containing your [mapfile](h
 
 Future improvements to EMPV could allow it to read the mapfile and register variables within the application, but it most be done in python for now. Once the variables are registered on the AMDC, EMPV can detect them and they'll show up in the `Info` window. You can also change which variables are logged while EMPV is running. If you do this, make sure to hit the `Refresh` button on the `Info` window. This is the equivalent of doing `logger.sync()` in the python interface.
 
-
+<img width="950" alt="image" src="https://github.com/user-attachments/assets/3953e972-a8c6-41e2-bb49-d0eb7014b861" />
 
 # How to use - Oscilloscope
 
