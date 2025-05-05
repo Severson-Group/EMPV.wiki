@@ -1,6 +1,6 @@
 # Installing
 
-There are two ways to install EMPV. The first is to clone this repo, allowing you to run the program through the binary included in the repo files.
+There are two ways to install EMPV. The first is to clone this repo, allowing you to run the program through the binary `empv.exe` included in the repo files.
 
 The second way is to download just the binary through the Github [Releases](https://github.com/Severson-Group/EMPV/releases) tab. This allows you to download just the `empv.exe` binary and it can be run in the same way (no extra files are needed, the binary includes everything EMPV needs all in ~1MB).
 
