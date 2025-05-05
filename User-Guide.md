@@ -75,6 +75,14 @@ Future improvements to EMPV could allow it to read the mapfile and register vari
 
 <img width="950" alt="image" src="https://github.com/user-attachments/assets/3953e972-a8c6-41e2-bb49-d0eb7014b861" />
 
+# How to use - Interface
+
+EMPV is made up of separate "windows" within the application. The specifics and features of each will be discussed in detail, but this section applies to all windows.
+
+Each window can be moved, resized, and minimised. Drag any of the corners of a window to resize it. Edges can be dragged to resize in a single direction.
+
+
+
 # How to use - Oscilloscope
 
 The oscilloscope is the main visualisation tool of EMPV.
@@ -96,3 +104,37 @@ The `Scale` parameter controls the Y scale of the oscilloscope for a specific ch
 
 ## Offset
 The `Offset` parameter refers to an offset of the data. Increasing this number will cause the data to move upwards in vertical space and decreasing it will cause it to move downwards.
+
+Selecting a channel also allows you to see precise values for that channel by hovering your mouse over the oscilloscope window
+
+<img width="913" alt="image" src="https://github.com/user-attachments/assets/f4c1ecd4-def5-49af-bd2d-c9e91f5ddccf" />
+
+In this view, the top box is tracking sample number, while the side box displays value. Sample numbers start at 0 on the left side of the oscilloscope window. Each point that your cursor "locks" to is a distinct sample from the AMDC.
+
+There are a number of global parameters that can be changed in the oscilloscope
+
+## Window
+The dial labelled `Win (ms)` determines the size of the window in milliseconds. This is global to all channels in the oscilloscope.
+
+## Trigger
+The dropdown box allows you to select between `None`, `Rising`, and `Falling` edge triggers. The trigger uses the selected channel as the trigger channel.
+
+## Threshold
+The threshold is for rising/falling edge triggers. It determines the value the signal must cross to trigger a capture event.
+
+## Pause
+The entire oscilloscope can be paused by flipping the `Pause` switch to the right. Note that this does not pause the socket streams, just the oscilloscope view. Also note that the oscilloscope must be unpaused when adding new sources or changing channel sources, otherwise nothing will update.
+
+Up to four oscilloscopes can be created by using `File >> New Oscilloscope`
+
+<img width="224" alt="image" src="https://github.com/user-attachments/assets/60f044de-69cd-4901-b7fb-b4a08309f5ff" />
+
+The last feature of the oscilloscope is its ability to save a capture to a csv file, done by using `File >> Save`. This will save the contents of whichever oscilloscope is on the top to a csv file of your choice.
+
+The csv file uses time as the first column, creating a format like this:
+
+<img width="320" alt="image" src="https://github.com/user-attachments/assets/992bed5c-e9b7-49f0-befa-d3af0b8ebf79" />
+
+The csv will guarantee that all columns are the same number of samples, even if the data sources are at different rates. It does this by linearly interpolating samples according to timestamps set by the highest datarate channel. To ensure that all points in the csv are actual samples from the AMDC, make sure that every channel of a given oscilloscope has the same sample rate.
+
+# How to use - Orbit
