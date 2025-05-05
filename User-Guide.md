@@ -95,4 +95,4 @@ When a channel is selected, the channel specific parameters can be adjusted. The
 The `Scale` parameter controls the Y scale of the oscilloscope for a specific channel. The range of the Y axis will span from `-Scale - Offset` to `+Scale - Offset`.
 
 ## Offset
-Offset refers to an offset of the data. Increasing this number will cause the data to move upwards in vertical space and decreasing it will cause it to move downwards.
+The `Offset` parameter refers to an offset of the data. Increasing this number will cause the data to move upwards in vertical space and decreasing it will cause it to move downwards.
