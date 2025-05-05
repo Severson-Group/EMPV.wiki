@@ -81,7 +81,13 @@ EMPV is made up of separate "windows" within the application. The specifics and 
 
 Each window can be moved, resized, and minimised. Drag any of the corners of a window to resize it. Edges can be dragged to resize in a single direction.
 
+Windows can also be "selected". This can be done by clicking on a window and forcing it to the top, or by using the bottom bar:
 
+<img width="520" alt="image" src="https://github.com/user-attachments/assets/0550e56b-3c9a-4dbf-bd3c-bed8fb3b49ff" />
+
+Windows can be moved to the top by clicking on the items in the bottom bar, or minimised through the bar if they are already on top. If a window is minimised, clicking on it in the bottom bar will bring it back.
+
+Certain features only work when a window is selected, such as dropdowns and the [X] button to minimise the window, but beware! Not all functions require a window to be selected. Dials, buttons, and switches can be used even when a window isn't on top. This means that they can be changed even while another window is on top of the UI (but not while minimised). This is a bug that needs to be fixed.
 
 # How to use - Oscilloscope
 
