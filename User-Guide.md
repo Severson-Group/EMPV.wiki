@@ -92,4 +92,7 @@ A channel can be "Selected" by clicking on it. You can tell which source is sele
 When a channel is selected, the channel specific parameters can be adjusted. These include `Scale` and `Offset`.
 
 ## Scale
-The `Scale` parameter controls the Y scale of the oscilloscope for a specific channel. The range of the Y axis will span from `-Scale` to `+Scale`
+The `Scale` parameter controls the Y scale of the oscilloscope for a specific channel. The range of the Y axis will span from `-Scale - Offset` to `+Scale - Offset`.
+
+## Offset
+Offset refers to an offset of the data. Increasing this number will cause the data to move upwards in vertical space and decreasing it will cause it to move downwards.
