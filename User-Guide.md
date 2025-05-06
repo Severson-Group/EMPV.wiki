@@ -89,6 +89,12 @@ Windows can be moved to the top by clicking on the items in the bottom bar, or m
 
 Certain features only work when a window is selected, such as dropdowns and the [X] button to minimise the window, but beware! Not all functions require a window to be selected. Dials, buttons, and switches can be used even when a window isn't on top. This means that they can be changed even while another window is on top of the UI (but not while minimised). This is a bug that needs to be fixed.
 
+The application uses a number of dropdowns, buttons, dials, and switches. Some dials are on an exponential scale while others are linear. Dials can be right clicked to return them to their default value.
+
+There is also a bug where captures can bleed out of the edges of a window.
+
+<img width="958" alt="image" src="https://github.com/user-attachments/assets/76ec3760-f4f3-478f-bf7d-02c322a40e91" />
+
 # How to use - Oscilloscope
 
 The oscilloscope is the main visualisation tool of EMPV.
