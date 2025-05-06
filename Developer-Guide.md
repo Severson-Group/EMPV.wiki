@@ -1,0 +1,55 @@
+# Overview
+
+EMPV is written in C and uses openGL [glad](https://glad.dav1d.de/)/[glfw](https://www.glfw.org/) stack for window and rendering. EMPV also makes use of the windows API, which is why it only works on windows. Windows API tools are used for file explorer, TCP/IP, and for changing the cursor shape within the application.
+
+# Compiling
+
+Luckily, the repo contains everything you need to compile EMPV locally. Well, almost everything. You still need the `gcc` compiler (I've not tried MSVC or clang, but they might work). I recommend downloading and installing [w64devkit](https://github.com/skeeto/w64devkit) which not only includes `gcc` but a number of other helpful tools including GDB, Makefiles, many linux commands, and bash file support.
+
+There are openGL libraries that are also required, but typically already exist on modern machines. EMPV uses openGL version 3.3 but only makes use of the [fixed-function pipeline](https://www.khronos.org/opengl/wiki/Fixed_Function_Pipeline) from openGL 1.x, and thus does not use textures or custom shaders. Most systems still support these legacy functions, but if they don't you might be required to install libraries as needed.
+
+Use the command
+> make win
+
+to compile the binary, and
+> make winrel
+
+to compile with maximum optimisations turned on (for releases).
+
+# Technologies
+
+EMPV's rendering engine is built on a framework called turtle. This framework was developed by me (Ryan Srichai) and thus does not have much documentation. If you're familiar with [python's turtle library](https://docs.python.org/3/library/turtle.html), the openGL turtle framework works in a very similar way. The screen is drawn by moving an invisible "turtle" to different coordinates on the screen, and using the `turtlePenDown()` and `turtlePenUp()` functions to leave trails behind. OpenGL turtle also has a function `turtleRectangle()` to directly render a rectangle on the screen.
+
+An associated library built on top of turtle is `textGL`, which allows rendering of text on the screen. The text uses a custom font that I created which includes 430 characters and can be found in the font file `fontBez.tgl`. It contains coordinates for the turtle to move to to draw each character, as well as making use of quadratic bezier curves so they look nice. Text can be rendered to the screen using the `textGLWriteString()` function.
+
+# Developing EMPV
+
+The first thing a developer might notice when editing EMPV code is that the whole project is in one massive `empv.c` file which is a couple thousand lines long. This might look intimdating but the good news is that all the functionality for the application can be found somewhere within this file. The file is organised with macros at the top, struct definitions, and then functions at the bottom. The main function is all the way at the bottom.
+
+# Screen coordinates
+
+The window is generated in the main function using the code segment
+
+```C
+    GLFWwindow* window;
+    /* Initialize glfw */
+    if (!glfwInit()) {
+        return -1;
+    }
+    glfwWindowHint(GLFW_SAMPLES, 4); // MSAA (Anti-Aliasing) with 4 samples (must be done before window is created (?))
+
+    /* Create a windowed mode window and its OpenGL context */
+    const GLFWvidmode *monitorSize = glfwGetVideoMode(glfwGetPrimaryMonitor());
+    int windowHeight = monitorSize -> height * 0.85;
+    window = glfwCreateWindow(windowHeight * 16 / 9, windowHeight, "EMPV", NULL, NULL);
+    if (!window) {
+        glfwTerminate();
+        return -1;
+    }
+    glfwMakeContextCurrent(window);
+    glfwSetWindowSizeLimits(window, windowHeight * 16 / 9, windowHeight, windowHeight * 16 / 9, windowHeight);
+    int width, height, oldWidth, oldHeight;
+    glfwGetWindowSize(window, &oldWidth, &oldHeight);
+```
+
+The window is fixed to have a height of 85% of the monitor height, and the window size cannot change.
