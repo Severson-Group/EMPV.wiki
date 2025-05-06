@@ -144,3 +144,15 @@ The csv file uses time as the first column, creating a format like this:
 The csv will guarantee that all columns are the same number of samples, even if the data sources are at different rates. It does this by linearly interpolating samples according to timestamps set by the highest datarate channel. To ensure that all points in the csv are actual samples from the AMDC, make sure that every channel of a given oscilloscope has the same sample rate.
 
 # How to use - Orbit
+
+The orbit plot is significantly simpler than the oscilloscope. It has only two sources which correspond to the X and Y axis of the plot.
+
+The orbit plot will plot the last `N` samples on a cartesian plane, using values obtained from the X and Y sources. Separate scales and offsets are available to this plot, as well as the number of samples plotted, and a pause button which works the same as the oscilloscope.
+
+<img width="673" alt="image" src="https://github.com/user-attachments/assets/374bca14-fdb6-4cc5-a480-384a0e95c70d" />
+
+The intended use case of this plot is to track the motion of a rotor using eddy current sensors, but it can be used for any kind of motion in a cartesian plane.
+
+Keep in mind that since this plot uses the last `N` samples, it requires the X and Y sources to have the same frequency - otherwise the corresponding X and Y samples will not take place at the same time and the graph will be incorrect.
+
+Future work could add a save the csv option to this type of plot, but currently no such feature is supported.
