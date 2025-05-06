@@ -52,4 +52,19 @@ The window is generated in the main function using the code segment
     glfwGetWindowSize(window, &oldWidth, &oldHeight);
 ```
 
-The window is fixed to have a height of 85% of the monitor height, and the window size cannot change.
+The window is fixed to have a height of 85% of the monitor height, a fixed aspect ratio of `16x9`, and the window size cannot change.
+
+the code right below determines the screen coordinates for the turtle library:
+
+```C
+/* initialize turtle */
+turtleInit(window, -320, -180, 320, 180);
+```
+
+This means that the window has the following coordinate system when using turtle functions.
+
+<img width="1630" alt="EMPVScreenCoordsEdit" src="https://github.com/user-attachments/assets/6094b2fa-6337-4ada-b1d9-2400f0a61444" />
+
+This means using `turtleGoto(0, 0)` will put the invisible turtle in the center of the screen.
+
+# UI elements
