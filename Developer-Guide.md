@@ -22,9 +22,13 @@ EMPV's rendering engine is built on a framework called turtle. This framework wa
 
 An associated library built on top of turtle is `textGL`, which allows rendering of text on the screen. The text uses a custom font that I created which includes 430 characters and can be found in the font file `fontBez.tgl`. It contains coordinates for the turtle to move to to draw each character, as well as making use of quadratic bezier curves so they look nice. Text can be rendered to the screen using the `textGLWriteString()` function.
 
+Because EMPV only uses a small number of unchanging dependencies, it is likely to continue working for many years without requiring updates. EMPV is built from the ground up including only what is needed for the application.
+
 # Developing EMPV
 
 The first thing a developer might notice when editing EMPV code is that the whole project is in one massive `empv.c` file which is a couple thousand lines long. This might look intimdating but the good news is that all the functionality for the application can be found somewhere within this file. The file is organised with macros at the top, struct definitions, and then functions at the bottom. The main function is all the way at the bottom.
+
+There is extra functionality and code stored in the header files, which in contrast to typical headers, actually contain source code. This [single-file library](https://github.com/r-lyeh/single_file_libs) approach is common in lightweight applications. The functionality for turtle, textGL, TCP/IP, and FFT is in these header files. All of them were written by me except for the FFT, which is a modified version of the [kissFFT library](https://github.com/mborgerding/kissfft).
 
 # How it works
 
