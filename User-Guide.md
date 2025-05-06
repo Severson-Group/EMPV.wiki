@@ -167,6 +167,18 @@ Future work could add a save the csv option to this type of plot, but currently 
 
 The frequency graph serves only one purpose - to show the frequency composition of a single oscilloscope channel
 
-The frequency graph displays an FFT of a selected oscilloscope channel. Frequency (from 0Hz to (`Sample rate`/2)Hz) on the X axis and amplitude on the Y.
+The frequency graph displays an FFT of a selected oscilloscope channel. Frequency (from 0Hz to (`Sample rate`/2)Hz) on the X axis and rough amplitude on the Y.
 
 An extra feature of the frequency graph is that the scroll wheel can be used to zoom in and out. I'd like to add this feature to other views but this has not been done yet.
+
+<img width="713" alt="image" src="https://github.com/user-attachments/assets/dd16b527-2c44-4b4d-b503-c0f9a794bef7" />
+
+# How to use - Info
+
+The info window just displays all logged variables on the AMDC, and provides an easy way to see which streams are on. The info window also displays the current value of the variable, but this only works if the stream for this variable is turned on.
+
+<img width="949" alt="image" src="https://github.com/user-attachments/assets/0879b4e8-2e94-4c4d-afef-e8ec37eaf876" />
+
+As noted before, the `Refresh` button can be used to refresh the logged variables on the AMDC, as well as to refresh all streams.
+
+Remember only [four streams can be active at a time](https://docs.amdc.dev/getting-started/user-guide/logging/streaming.html#performance).
