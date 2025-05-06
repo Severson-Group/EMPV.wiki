@@ -26,6 +26,19 @@ An associated library built on top of turtle is `textGL`, which allows rendering
 
 The first thing a developer might notice when editing EMPV code is that the whole project is in one massive `empv.c` file which is a couple thousand lines long. This might look intimdating but the good news is that all the functionality for the application can be found somewhere within this file. The file is organised with macros at the top, struct definitions, and then functions at the bottom. The main function is all the way at the bottom.
 
+# How it works
+
+The main actions of EMPV are the following:
+- Create applicaion window and initialise state
+- Connect to AMDC
+- Enter main loop (ideally 120Hz)
+  - Collect data from AMDC
+  - Collect interface information (mouse position, clicking status)
+  - Clear the screen
+  - Draw the screen
+
+EMPV makes use of multiple threads to accomplish data collection asynchronously (so as not to slow down the rendering loop). It uses a separate [pthread](https://man7.org/linux/man-pages/man7/pthreads.7.html) for each [AMDC logging socket](https://docs.amdc.dev/getting-started/user-guide/logging/streaming.html) to allow all ethernet data to be collect "at the same time". Therefore the idea of `Collect data from AMDC` being a step in the mainloop is not completely correct. Gathering data asynchronously leaves EMPV with a number of negative side effects. Chiefly, the "most recent" sample from each socket might not be from the same moment in time, even if the variables have the same sample rate (EMPV assumes that they are) which can lead to "jitter" between different input sources (with respect to each other). Unfortunately synchronous data collection, particularly waiting on socket responses, turns out to slow down the application drastically. A better solution can certainly be achieved (possibly timestamp samples, or make use of a "signal" that performs a sample collection like the AMDS uses, maybe just collecting data more often but in smaller quantities at a time would fix this issue).
+
 # Screen coordinates
 
 The window is generated in the main function using the code segment
