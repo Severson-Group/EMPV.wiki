@@ -68,3 +68,64 @@ This means that the window has the following coordinate system when using turtle
 This means using `turtleGoto(0, 0)` will put the invisible turtle in the center of the screen.
 
 # UI elements
+
+A number of custom UI elements have been made to support EMPV's features. These include dials, buttons, switches, and dropdowns.
+
+Each of these UI elements have an associated `type`. The definitions of such can be found near the top of the file:
+
+```C
+typedef struct { // dial
+    char label[24];
+    int window;
+    int type;
+    int status[2];
+    double size;
+    double position[2]; // xOffset, yOffset
+    double range[2];
+    double renderNumberFactor; // divide rendered variable by this amount
+    double defaultValue;
+    double *variable;
+} dial_t;
+
+typedef struct { // switch
+    char label[24];
+    int window;
+    int status;
+    double size;
+    double position[2]; // xOffset, yOffset
+    int *variable;
+} switch_t;
+
+typedef struct {
+    char inUse;
+    int selectIndex;
+    double color[3];
+} dropdown_metadata_t;
+
+typedef struct { // dropdown 
+    list_t *options;
+    char label[24];
+    int index;
+    int window;
+    int status;
+    double size;
+    double position[2]; // xOffset, yOffset
+    double maxXfactor;
+    int *variable;
+    dropdown_metadata_t metadata;
+} dropdown_t;
+
+#define BUTTON_SHAPE_RECTANGLE         0
+#define BUTTON_SHAPE_ROUNDED_RECTANGLE 1
+#define BUTTON_SHAPE_CIRCLE            2
+
+typedef struct { // button
+    char label[24];
+    int window;
+    int status;
+    int shape;
+    double size;
+    double position[2]; // xOffset, yOffset
+    int *variable;
+} button_t;
+```
