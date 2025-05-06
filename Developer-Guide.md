@@ -22,6 +22,8 @@ EMPV's rendering engine is built on a framework called turtle. This framework wa
 
 An associated library built on top of turtle is `textGL`, which allows rendering of text on the screen. The text uses a custom font that I created which includes 430 characters and can be found in the font file `fontBez.tgl`. It contains coordinates for the turtle to move to to draw each character, as well as making use of quadratic bezier curves so they look nice. Text can be rendered to the screen using the `textGLWriteString()` function.
 
+Windows API functions from the [win32 API](https://learn.microsoft.com/en-us/windows/win32/api/) are also used. These are bundled into two headers `win32Tools.h` and `win32tcp.h` which create wrappers for windows functions (so EMPV doesn't have to touch `WCHAR` and `LPSTR` types in the main source file). The [file dialogue API](https://learn.microsoft.com/en-us/windows/win32/dlgbox/open-and-save-as-dialog-boxes) is used for saving and opening files, as is the [winsock library](https://learn.microsoft.com/en-us/windows/win32/winsock/getting-started-with-winsock) for TCP/IP.
+
 Because EMPV only uses a small number of unchanging dependencies, it is likely to continue working for many years without requiring updates. EMPV is built from the ground up including only what is needed for the application.
 
 # Developing EMPV
