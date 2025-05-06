@@ -1,4 +1,5 @@
 To fix:
+- Fix bugs to do with asynchronous data collection
 - Don't open sockets if variables don't exist
 - [Fix data bleeding out the edges of window](https://github.com/Severson-Group/EMPV/issues/22)
 - Fix dials being moved when covered by other windows
