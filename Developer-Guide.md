@@ -146,3 +146,15 @@ typedef struct { // button
     int *variable;
 } button_t;
 ```
+
+All UI elements are bound to a "window" within EMPV using a power of two `windowID`. The base window IDs can be found at the top of the file:
+
+```
+#define WINDOW_INFO       1
+#define WINDOW_FREQ       2
+#define WINDOW_EDITOR     4
+#define WINDOW_ORBIT      8
+#define WINDOW_OSC        32
+```
+
+Since there are up to two orbit windows, orbit windows take IDs `8` and `16`. There can be up to four oscilloscope windows taking up IDs `32`, `64`, `128`, and `256`.
