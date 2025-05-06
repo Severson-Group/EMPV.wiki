@@ -162,3 +162,11 @@ The intended use case of this plot is to track the motion of a rotor using eddy 
 Keep in mind that since this plot uses the last `N` samples, it requires the X and Y sources to have the same frequency - otherwise the corresponding X and Y samples will not take place at the same time and the graph will be incorrect.
 
 Future work could add a save the csv option to this type of plot, but currently no such feature is supported.
+
+# How to use - Frequency
+
+The frequency graph serves only one purpose - to show the frequency composition of a single oscilloscope channel
+
+The frequency graph displays an FFT of a selected oscilloscope channel. Frequency (from 0Hz to (`Sample rate`/2)Hz) on the X axis and amplitude on the Y.
+
+An extra feature of the frequency graph is that the scroll wheel can be used to zoom in and out. I'd like to add this feature to other views but this has not been done yet.
