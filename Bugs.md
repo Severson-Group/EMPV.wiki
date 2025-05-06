@@ -1,9 +1,6 @@
-![image](https://github.com/user-attachments/assets/f9e9d2a1-58a3-4ceb-90bc-44c1bbd04297)
-
-
 To fix:
 - Don't open sockets if variables don't exist
-- Fix data bleeding out the edges of window
+- [Fix data bleeding out the edges of window](https://github.com/Severson-Group/EMPV/issues/22)
 - Fix dials being moved when covered by other windows
 - Fix flickering of changing which windows on top
 
