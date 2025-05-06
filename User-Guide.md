@@ -77,6 +77,8 @@ Future improvements to EMPV could allow it to read the mapfile and register vari
 
 # How to use - Interface
 
+The biggest limitation of EMPV is the [four-variable streaming limit on the AMDC](https://docs.amdc.dev/getting-started/user-guide/logging/streaming.html#performance). This means that only four variables can be streamed at a time. EMPV dynamically turns on and off streams as they're requested by the user, but because of an [AMDC bug](https://github.com/Severson-Group/EMPV/issues/34), switching sockets too often can result in corrupted data. The safest and most reliable way to use EMPV is to open it, assign streams to variables you want to track live (ideally four or less), and then never switch to other variables until the AMDC is reprogrammed. EMPV can survive and stay on while the AMDC is reprogrammed, (it won't be collecting data during this time), but since reprogrammed AMDCs don't have any variables logged, it may crash when refreshing the info list.
+
 EMPV is made up of separate "windows" within the application. The specifics and features of each will be discussed in detail, but this section applies to all windows.
 
 Each window can be moved, resized, and minimised. Drag any of the corners of a window to resize it. Edges can be dragged to resize in a single direction.
