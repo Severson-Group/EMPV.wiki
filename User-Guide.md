@@ -8,7 +8,7 @@ There is no formal install process, but EMPV will generate two supplement files 
 
 # Running
 
-EMPV is run by double clicking `empv.exe`. When this is done, EMPV is run in its default mode. This mode attempts to connect to an AMDC on IP address `192.168.1.10`. It will attempt to do this for 10 seconds before giving up and displaying this error message:
+EMPV is run by double clicking `empv.exe`. When this is done, EMPV is run in its default mode. This mode attempts to connect to an AMDC on IP address `192.168.1.10`. It will attempt to do this for ~10 seconds before giving up and displaying this error message:
 
 <img width="1578" alt="image" src="https://github.com/user-attachments/assets/340117bb-d837-408b-aa0e-2e57a6f7a855" />
 
