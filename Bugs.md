@@ -9,4 +9,4 @@ To fix:
 To do:
 - CSV export of orbit plot
 - Snap windows together when close (and resizing or moving)
-- Editor window (csv export of all data)
+- Editor window and analysis tools (csv export of all data)
