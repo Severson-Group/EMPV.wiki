@@ -164,3 +164,13 @@ Since there are up to two orbit windows, orbit windows take IDs `8` and `16`. Th
 Each window within EMPV has a distinct power of two windowID. The log2 of this value is the window's index in the `self.windows` array.
 
 When constructing a UI element using `dialInit`, `switchInit`, etc. You pass in the associated window ID along with x and y offsets. The offsets are the number of coordinates from the top right of the window. Different elements have different arguments (dropdowns require a `list_t *` of strings, dials require a type `DIAL_EXP` or `DIAL_LINEAR`). UI elements also have a pointer value that is adjusted when the element is interacted with. For instance, dials use a `double *` to adjust the value of a double as the dial value is changed. Dropdowns use an `int *` to indicate the index of the selected item. Switches use an `int *` value `0` or `1` for whether the switch is toggled on. Buttons use an `int *` that is set to `1` while the button is clicked and set to `0` otherwise.
+
+# Threads
+
+EMPV makes use of threads for these purposes:
+- Connecting to the AMDC (thread is used so the main process isn't blocked)
+- Asynchronous data collecting (one thread per streamed variable)
+
+## On-demand sockets
+
+For performance reasons, and because the number of concurrent streams is limited, EMPV uses an on-demand system for creating and destroying sockets.
