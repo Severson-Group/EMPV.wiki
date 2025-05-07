@@ -81,7 +81,7 @@ The general use-case of EMPV is to run it concurrently with some kind of control
 - Program the AMDC
 - Run jupyter cells up to and including the cell that registers logging variables (for best results, use a samples per second value of < 10000)
 - Run EMPV, at this point EMPV should recognise all existing logged variables, listing them in the `Info` window
-- Select which variables you want to monitor with EMPV (on either the oscilloscope or orbit plot views), [don't change which variables are being monitored while EMPV is running, doing so will require an AMDC reprogramming](https://github.com/Severson-Group/EMPV/issues/34)
+- Select which variables you want to monitor with EMPV (on either the oscilloscope or orbit plot views), [only up to three variables can be streamed at a time, don't change which variables are being monitored while EMPV is running, doing so will require an AMDC reprogramming](https://github.com/Severson-Group/EMPV/issues/34)
 - Run other cells in your control code to view the real-time value of the monitored variables
 
 # How to use - Interface
