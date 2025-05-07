@@ -75,6 +75,15 @@ Future improvements to EMPV could allow it to read the mapfile and register vari
 
 <img width="950" alt="image" src="https://github.com/user-attachments/assets/3953e972-a8c6-41e2-bb49-d0eb7014b861" />
 
+# Running EMPV alongside jupyter control code
+
+The general use-case of EMPV is to run it concurrently with some kind of control code, which is usually done by running jupyter notebook cells. For best results follow this procedure in this order:
+- Program the AMDC
+- Run jupyter cells up to and including the cell that registers logging variables (for best results, use a samples per second value of < 10000)
+- Run EMPV, at this point EMPV should recognise all existing logged variables, listing them in the `Info` window
+- Select which variables you want to monitor with EMPV (on either the oscilloscope or orbit plot views), [don't change which variables are being monitored while EMPV is running, doing so will require an AMDC reprogramming](https://github.com/Severson-Group/EMPV/issues/34)
+- Run other cells in your control code to view the real-time value of the monitored variables
+
 # How to use - Interface
 
 The biggest limitation of EMPV is the [four-variable streaming limit on the AMDC](https://docs.amdc.dev/getting-started/user-guide/logging/streaming.html#performance). This means that only four variables can be streamed at a time. EMPV dynamically turns on and off streams as they're requested by the user, but because of an [AMDC bug](https://github.com/Severson-Group/EMPV/issues/34), switching sockets too often can result in corrupted data. The safest and most reliable way to use EMPV is to open it, assign streams to variables you want to track live (ideally four or less), and then never switch to other variables until the AMDC is reprogrammed. EMPV can survive and stay on while the AMDC is reprogrammed, (it won't be collecting data during this time), but since reprogrammed AMDCs don't have any variables logged, it may crash when refreshing the info list.
