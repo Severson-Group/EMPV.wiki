@@ -1,4 +1,5 @@
 # To fix:
+- Fix timesyncing by using the timestamp value included in the AMDC logging packet
 - Fix [AMDC Bug](https://github.com/Severson-Group/EMPV/issues/34)
 - Fix bugs to do with asynchronous data collection
 - Don't open sockets if variables don't exist
