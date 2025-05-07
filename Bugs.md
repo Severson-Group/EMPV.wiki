@@ -14,3 +14,4 @@
 - Light theme colours (especially data channel colours)
 - Snap windows together when close (and resizing or moving)
 - Editor window and analysis tools (csv export of all data)
+- Allow windows to be renamed
