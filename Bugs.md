@@ -1,4 +1,4 @@
-To fix:
+# To fix:
 - Fix bugs to do with asynchronous data collection
 - Don't open sockets if variables don't exist
 - [Fix data bleeding out the edges of window](https://github.com/Severson-Group/EMPV/issues/22)
@@ -7,7 +7,8 @@ To fix:
 
 
 
-To do:
+# To do:
+- Button to automatically scale and set offsets for channels on the oscilloscope and orbit plots (using min and max values in the window)
 - CSV export of orbit plot
 - Add zooming with scroll wheel to all windows
 - Light theme colours (especially data channel colours)
