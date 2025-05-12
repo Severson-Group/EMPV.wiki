@@ -173,4 +173,4 @@ EMPV makes use of threads for these purposes:
 
 ## On-demand sockets
 
-For performance reasons, and because the number of concurrent streams is limited, EMPV uses an on-demand system for creating and destroying sockets.
+For performance reasons, and because the number of concurrent streams is limited, EMPV uses an on-demand system for creating and destroying sockets. Sockets are created when certain variables are requested to stream (when they are added as a source for the oscilloscope or orbit views), and are closed when they aren't needed anymore (when no oscilloscope or orbit uses them as a source). EMPV ensures that no more than four logging sockets are created by having a macro `MAX_SIMULTANEOUS_LOGGING_SOCKETS` which is set to `4`.
