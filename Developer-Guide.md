@@ -174,3 +174,7 @@ EMPV makes use of threads for these purposes:
 ## On-demand sockets
 
 For performance reasons, and because the number of concurrent streams is limited, EMPV uses an on-demand system for creating and destroying sockets. Sockets are created when certain variables are requested to stream (when they are added as a source for the oscilloscope or orbit views), and are closed when they aren't needed anymore (when no oscilloscope or orbit uses them as a source). EMPV ensures that no more than four logging sockets are created by having a macro `MAX_SIMULTANEOUS_LOGGING_SOCKETS` which is set to `4`.
+
+## Asynchronous collection
+
+Because separate threads are used to read tcp/ip data from the AMDC, it makes the collection of this data asynchronous. It would have been smarter to sync this data by using the `timestamp` field within each tcp packet, but instead EMPV just assumes that the most recent sample from a given variable happened "right now", and that the sample received before that took place "1/`sample rate` seconds prior". This means that different variables can have some level of sync issues when compared to each other. This causes some glitches in the orbit plot and causes some phasing issues in the oscilloscope
