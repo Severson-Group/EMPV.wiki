@@ -1,6 +1,6 @@
 # Overview
 
-EMPV is written in C and uses openGL [glad](https://glad.dav1d.de/)/[glfw](https://www.glfw.org/) stack for window and rendering. EMPV also makes use of the windows API, which is why it only works on windows. Windows API tools are used for file explorer, TCP/IP, and for changing the cursor shape within the application.
+EMPV is written in C and uses openGL [glad](https://glad.dav1d.de/)/[glfw](https://www.glfw.org/) stack for window and rendering. EMPV also makes use of the [windows API](https://learn.microsoft.com/en-us/windows/win32/api/), which is why it only works on windows. Windows API tools are used for file explorer, TCP/IP, and for changing the cursor shape within the application.
 
 # Compiling
 
