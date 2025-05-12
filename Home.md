@@ -9,7 +9,6 @@ EMPV is a visualisation software designed to interface with the [AMDC](https://d
 It uses the [AMDC logging streaming system](https://docs.amdc.dev/getting-started/user-guide/logging/streaming.html) with TCP/IP to collect data. This software is only supported on Windows.
 
 # Contents
-* [Features](https://github.com/Severson-Group/EMPV/wiki/Features)
 * [User Guide](https://github.com/Severson-Group/EMPV/wiki/User-Guide)
 * [Developer Guide](https://github.com/Severson-Group/EMPV/wiki/Developer-Guide)
 * [Bugs](https://github.com/Severson-Group/EMPV/wiki/Bugs)
